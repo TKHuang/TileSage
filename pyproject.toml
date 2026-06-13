@@ -1,0 +1,36 @@
+[project]
+name = "tilesage"
+version = "0.1.0"
+description = "Screen-driven puzzle game solver with an ok-script adapter"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "ok-script>=1.0.155",
+    "opencv-python>=4.10",
+    "pillow>=10.0",
+    "pynput>=1.8",
+    "pywin32>=311; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.11",
+    "pyinstaller>=6.10",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
